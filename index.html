@@ -1,0 +1,113 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>บ้านนำโชค 6789 • ผลหวย</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#123731;font:16px Arial,Tahoma,sans-serif}main,header{width:min(1080px,92%);margin:auto}nav{background:white;border-bottom:1px solid #dee8e5}header,.line,section,article>div{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:74px;font-size:21px}strong{color:#008967}button,input{font:inherit;border:none;background:none;color:inherit;cursor:pointer}button:hover{color:#00946b}small{font-size:14px;color:#647975}header small{background:#fff2d6;color:#885709;padding:6px 12px;border-radius:8px}
+section{margin:26px 0 30px;background:radial-gradient(circle at 83% 20%,#10886b,transparent 40%),#073d35;color:white;border-radius:24px;position:relative;overflow:hidden;padding:30px 4%}section div{z-index:1}section small{color:#b8e6d9}h1{margin:9px 0;font-size:34px}svg{position:absolute;right:2%;width:39%;height:100%}section b{color:#79f3c2}h2{margin:0;font-size:24px}input{border:1px solid #d5e1de;background:white;border-radius:12px;padding:11px 16px;width:260px;cursor:text;outline-color:#008967}aside{display:flex;gap:8px;overflow:auto;padding:18px 0;white-space:nowrap}aside button{background:white;border:1px solid #dce6e2;border-radius:30px;padding:8px 19px}.on,.on:hover{background:#086952;color:white}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}article,dialog{background:white;padding:20px;border:1px solid #dfe8e5;border-radius:18px;box-shadow:0 4px 12px #12373105}article b{font-size:18px}article button:first-child{font-size:25px;color:#acbab6;padding:0}.gold{color:#eda825!important}article span{font-size:23px;margin-right:7px}article p{margin:5px 0 16px;font-size:14px;color:#07815d}.wait{color:#ab711b}summary{display:flex;text-align:center;background:#f3f8f6;border-radius:12px;padding:13px 0;margin-bottom:14px}summary div{width:50%}summary div+div{border-left:1px solid #d7e4df;color:#008663}em{display:block;font:700 36px Arial;letter-spacing:3px;margin-top:4px}article div:last-child button{color:#00785d;font-size:14px;padding:4px 0}dialog{width:min(410px,94%);color:inherit}dialog::backdrop{background:#062e2999}table{width:100%;text-align:center;border-collapse:collapse;margin-top:14px}td,th{padding:8px;border-bottom:1px solid #eee}tr:last-child{background:#e1f8ef} 
+@media(max-width:850px){#grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){#grid{grid-template-columns:1fr}header{height:62px;font-size:17px}header small{font-size:12px}section{padding:20px 5%;margin:16px 0}svg{width:36%;right:-2%}h1{font-size:23px}section small{font-size:12px}h2{font-size:19px}input{width:50%;font-size:15px}aside button{padding:7px 14px}}
+#stats{max-width:720px;margin:24px auto}#stats a,article a{color:#00785d;text-decoration:none;font-size:14px}#stats section{margin:16px 0;padding:22px}#stats h1{font-size:26px}#stats td{padding:12px 2px;font-size:18px;font-weight:bold}#stats td:first-child{font-size:14px;font-weight:400}td:last-child{color:#008663}th{font-size:14px}#counts{font-size:14px}article p.later{color:#647975}
+#promo{display:flex;align-items:center;gap:15px;background:linear-gradient(110deg,#e0f3ff,#f3fbff);border:1px solid #b4def9;color:#17496a;border-radius:18px;padding:18px 22px;margin:-10px 0 24px;font-size:15px}
+#promo b{font-size:19px;color:#093d62}.plane{background:#159de0;border-radius:50%;width:52px;height:52px;display:grid;place-items:center}
+#join{margin-left:auto;background:#057abe;color:white;padding:11px 22px;border-radius:12px;text-decoration:none;font-weight:bold;cursor:pointer}
+#opening{margin:0 0 18px;color:#12674e}
+@media(max-width:650px){#promo{display:grid;grid-template-columns:auto 1fr;margin-top:0;font-size:14px;padding:15px;gap:10px}#promo b{font-size:16px}#join{grid-column:1/-1;text-align:center;margin:0}.plane{width:42px;height:42px}}
+
+/* Independent Telegram and LINE cards: same hierarchy, separate actions. */
+#community{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:-10px 0 24px}
+#community #promo,#linePromo{display:flex;align-items:center;gap:12px;border-radius:18px;padding:18px 16px;margin:0;min-width:0;font-size:15px}
+#community #promo b,#linePromo b{font-size:17px;line-height:1.4}
+#community .promo-copy{flex:1;min-width:0}
+#community #join,#lineJoin{flex:0 0 auto;margin:0;padding:11px 15px;border-radius:12px;text-decoration:none;color:white;font-weight:bold;white-space:nowrap;text-align:center}
+#community .plane,.line-icon{flex:0 0 46px;width:46px;height:46px}
+#linePromo{background:linear-gradient(110deg,#e3f8ec,#f5fff9);border:1px solid #b6e6cc;color:#245c3e}
+#linePromo b{color:#145735}
+.line-icon{background:#06c755;border-radius:50%;display:grid;place-items:center}
+.line-icon span{position:relative;display:grid;place-items:center;background:white;color:#08b54f;border-radius:50%;width:34px;height:28px;font:900 10px Arial;letter-spacing:-.3px}
+.line-icon span:after{content:"";position:absolute;bottom:-4px;left:10px;border-top:6px solid white;border-right:6px solid transparent}
+#lineJoin{background:#11974b}
+#community a:focus-visible{outline:3px solid #f4bf51;outline-offset:3px}
+@media(max-width:950px){#community{grid-template-columns:1fr;gap:12px}}
+@media(max-width:650px){#community{margin:0 0 24px;gap:10px}#community #promo,#linePromo{display:grid;grid-template-columns:auto minmax(0,1fr);padding:14px;gap:9px;font-size:14px}#community #promo b,#linePromo b{font-size:16px}#community #join,#lineJoin{grid-column:1/-1;width:100%}#community .plane,.line-icon{width:42px;height:42px}}
+body{background:linear-gradient(180deg,#d5efe4,#f3f7f5 610px) no-repeat,#f3f7f5;color:#092f2a}nav{background:#022f2a;color:white;border-bottom:3px solid #f2bf48}header strong{color:#ffda70}header small{background:#125348;color:#e5fff3}section{border:1px solid #ddad3b}section h1{color:#ffda71}summary{gap:9px;background:none;padding:0}summary div,summary div+div{border:0;border-radius:12px;padding:10px 0;background:#ffedf4;color:#b10b4d}summary div+div{background:#e8f1ff;color:#114dc4}summary small{color:inherit;font-weight:bold}em{font-size:34px}article p{display:inline-block;border-radius:20px;padding:3px 10px;background:#def8e9;color:#006840}article p.wait{background:#fff0bf;color:#875000}article p.later,article p.pending{background:#edf1f6;color:#47556b}article p.closed{background:#ffe4df;color:#ad2314}article p:not(.drawn)+.full6+summary div,article p:not(.drawn)+summary div{background:#f1f5f4;color:#627570}.full6{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff1bc;color:#774300;border:1px solid #f4d16f;border-radius:11px;padding:5px 8px;margin-bottom:9px;font-size:14px}.full6 strong{font:bold 24px Arial;color:#804500;letter-spacing:2px}#stats td.prize{background:#fff1bc;color:#784600;font-size:16px}#stats td:nth-last-child(2){background:#ffedf4;color:#b10b4d}#stats td:last-child{background:#e8f1ff;color:#114dc4}#linePromo{background:#fff2ce;border-color:#eab94b}#linePromo b{color:#633b04}</style>
+<nav><header><b><strong>✤</strong> บ้านนำโชค <strong>6789</strong></b><small>กำลังโหลด</small></header></nav>
+<main id="home"><section><div><small id="date"></small><h1>ผลหวยประจำวัน</h1><b id="counts"></b></div>
+<svg viewBox="0 0 390 180" aria-hidden="true"><defs><radialGradient id="a" cx=".32" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".65" stop-color="#e8f8ef"/><stop offset="1" stop-color="#6fbbaa"/></radialGradient><radialGradient id="g" cx=".3" cy=".2" r=".8"><stop stop-color="#fff6bd"/><stop offset=".6" stop-color="#ffd466"/><stop offset="1" stop-color="#cd7b15"/></radialGradient></defs>
+<g fill="none" stroke="#afffde" opacity=".25"><ellipse cx="200" cy="110" rx="220" ry="60" transform="rotate(-18 200 110)"/><circle cx="210" cy="100" r="153"/></g>
+<g fill="#ffdf84" font-size="30"> <text x="45" y="60">✦</text><text x="310" y="127">✦</text></g>
+<g font-family="Arial" font-weight="bold" text-anchor="middle" fill="#064f41"><g transform="translate(265 67) rotate(18)"><circle r="49" fill="url(#a)"/><text y="19" font-size="56">9</text></g><g transform="translate(118 116) rotate(-20)"><circle r="52" fill="url(#g)"/><text y="21" font-size="60">6</text></g><g transform="translate(201 105) rotate(10)"><circle r="70" fill="url(#a)"/><circle r="49" fill="none" stroke="#0a8566" stroke-width="5"/><text y="26" font-size="76">8</text></g></g></svg></section>
+<div id="community"><div id="linePromo"><div class="line-icon" aria-hidden="true"><span>LINE</span></div><div class="promo-copy"><b>สนใจเข้ากลุ่มแนวทาง</b><div>แอดไลน์ @376smcaa</div></div><a id="lineJoin" href="https://line.me/R/ti/p/%40376smcaa" target="_blank" rel="noopener noreferrer" aria-label="แอดไลน์ @376smcaa เพื่อเข้ากลุ่มแนวทาง">แอดไลน์ ↗</a></div><div id="promo"><div class="plane"><svg style="position:static;width:31px" viewBox="0 0 24 24"><path fill="white" d="M2 11 21 3Q23 2 22 6L19 21Q18 22 16 21L10 16Q9 15 11 13L18 6 7 14 2 12Z"/></svg></div><div class="promo-copy"><b>รับแจ้งผลหวยทาง Telegram</b><div>ผลออกแล้ว ส่งตรงเข้ากลุ่มฟรี</div></div><a id="join" target="_blank" rel="noopener noreferrer">เข้ากลุ่มฟรี ↗</a></div></div>
+<div id="opening"></div><div class="line"><h2>ผลหวยวันนี้</h2><input type="search" placeholder="ค้นหาชื่อหวย..." aria-label="ค้นหาชื่อหวย" id="q"></div><aside></aside><div id="grid"></div></main><main id="stats" hidden></main>
+<script>
+const catalog=[["ดาวโจนส์ VIP", 3, "00:30", "dowjones_vip"], ["ดาวโจนส์", 3, "03:20", "dowjones_ori"], ["รัสเซีย", 3, "03:55", "reg_rus"], ["ลาวประตูชัย", 2, "05:45", "lao_pratu"], ["ลาวสันติภาพ", 2, "06:45", "lao_santi"], ["ประชาชนลาว", 2, "07:45", "lao_pracha"], ["ลาว Extra", 2, "08:30", "lao_extra"], ["ลาวเช้า", 2, "08:30", "lao_mor"], ["ฮานอยเช้า", 1, "08:30", "hn_mor"], ["นิเคอิ VIP เช้า", 3, "09:05", "vip_nk_mn"], ["นิเคอิเช้า", 3, "09:30", "reg_nikmor"], ["ฮานอยอาเซียน", 1, "09:30", "external-hanoi-asean"], ["จีน VIP เช้า", 3, "10:05", "vip_szse_mn"], ["จีนเช้า", 3, "10:30", "reg_szsemor"], ["ลาว TV", 2, "10:30", "lao_tv"], ["ฮั่งเส็ง VIP เช้า", 3, "10:35", "vip_hs_mn"], ["ฮั่งเส็งเช้า", 3, "11:00", "reg_hsimor"], ["ฮานอย HD", 1, "11:30", "hn_hd"], ["ไต้หวัน VIP", 3, "11:35", "vip_tw"], ["ลาวพิเศษ", 2, "12:00", "lao_spec"], ["ฮานอยสตาร์", 1, "12:30", "hn_star"], ["ไต้หวัน", 3, "12:35", "reg_taiw"], ["เกาหลี VIP", 3, "12:35", "vip_kr"], ["นิเคอิบ่าย", 3, "13:00", "reg_niknoon"], ["นิเคอิ VIP บ่าย", 3, "13:25", "vip_nk_noon"], ["เกาหลี", 3, "13:35", "reg_korea"], ["ลาว HD", 2, "13:45", "lao_hd"], ["จีนบ่าย", 3, "14:00", "reg_szsenoon"], ["จีน VIP บ่าย", 3, "14:25", "vip_szse_noon"], ["ฮานอย TV", 1, "14:30", "hn_tv"], ["ฮั่งเส็งบ่าย", 3, "15:00", "reg_hsinoon"], ["ฮั่งเส็ง VIP บ่าย", 3, "15:25", "vip_hs_noon"], ["ลาวสตาร์", 2, "15:45", "lao_star"], ["สิงคโปร์", 3, "16:30", "reg_sti"], ["ฮานอยกาชาด", 1, "16:30", "hn_redcross"], ["ฮานอยเฉพาะกิจ", 1, "16:30", "external-xstachroi"], ["ไทยเย็น", 3, "16:40", "th_eve"], ["สิงคโปร์ VIP", 3, "17:05", "vip_sg"], ["อินเดีย", 3, "17:30", "reg_in"], ["ฮานอยพิเศษ", 1, "17:30", "hn_special"], ["ฮานอยสามัคคี", 1, "17:30", "hn_union"], ["ฮานอยปกติ", 1, "18:30", "hn_xsmb"], ["มาเลเซีย", 6, "18:30", "external-magnum4d"], ["ฮานอย VIP", 1, "19:30", "hn_vip"], ["ฮานอยพัฒนา", 1, "19:30", "hn_develop"], ["ลาวสามัคคี", 2, "20:30", "lao_union"], ["ลาวพัฒนา", 2, "20:30", "lao_pattana"], ["ลาวอาเซียน", 2, "21:00", "lao_asean"], ["ลาว VIP", 2, "21:30", "lao_vip"], ["ลาวสามัคคี VIP", 2, "21:30", "lao_union_vip"], ["อังกฤษ VIP", 3, "21:50", "vip_uk"], ["ลาวสตาร์ VIP", 2, "22:00", "lao_star_vip"], ["ฮานอย Extra", 1, "22:30", "hn_extra"], ["เยอรมัน", 3, "22:35", "reg_ger"], ["อังกฤษ", 3, "22:40", "reg_uk"], ["เยอรมัน VIP", 3, "22:50", "vip_ger"], ["ลาวกาชาด", 2, "23:30", "lao_redcross"], ["รัสเซีย VIP", 3, "23:50", "vip_rus"]]
+const preview=false,groupURL='https://t.me/+DLTXgbS9KjY4ODhl'
+
+catalog.push(["รัฐบาลไทย",7,"","thai_government"],["ออมสิน",7,"","gsb"],["ธ.ก.ส.",7,"","baac"]);
+
+const live=true
+let data=[]
+const join=document.querySelector('#join'),opening=document.querySelector('#opening')
+if(/^https:\/\/t\.me\/(?:\+[a-zA-Z0-9_-]+|joinchat\/[a-zA-Z0-9_-]+|[a-zA-Z0-9_]{5,})$/.test(groupURL)&&!/bot$/i.test(groupURL))join.href=groupURL
+else if(preview){join.role='button';join.tabIndex=0;join.onclick=()=>alert('ตัวอย่างปุ่ม • รอลิงก์กลุ่ม Telegram ฟรี');join.onkeydown=e=>{if(e.key==='Enter')join.click()}}
+else document.querySelector('#promo').style.display='none'
+const badge=document.querySelector('header small')
+const tabs=['ทั้งหมด','ฮานอย','ลาว','หุ้น','☆ รายการโปรด','รอผล','มาเลเซีย','ไทย'],stats=document.querySelector("#stats"),home=document.querySelector("#home"),bar=document.querySelector('aside'),grid=document.querySelector('#grid'),search=document.querySelector('#q')
+let tab=0,fav=JSON.parse(localStorage.getItem('bnFav'+live)||'[]')
+function star(i){i=data[i][6]??i;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];localStorage.setItem('bnFav'+live,JSON.stringify(fav));render()}
+const day=86400000
+function clock(now=Date.now()){
+const d=new Date(now+7*3600000)
+return [d.getUTCHours()*60+d.getUTCMinutes(),Math.floor(d.getTime()/day)*day]
+}
+function pretty(d){return new Date(d).toLocaleDateString('th-TH',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})}
+function state(row,m){if(row[7])return row[7];
+if(row[1]===7)return row[3]?1:4;
+const [h,min]=row[2].split(':').map(Number),delta=h*60+min-m
+return (live||delta<=0)&&row[3]?1:delta<=30?0:2
+}
+function render(){
+const [m,today]=clock(),order=data.map((row,i)=>({i,status:state(row,m)})).sort((x,y)=>x.status-y.status)
+document.querySelector('#date').textContent=pretty(today)+' · เวลาไทย'
+document.querySelector('#counts').textContent='ออกแล้ว '+order.filter(x=>x.status===1).length+' รายการ　รอผล '+order.filter(x=>!x.status).length+' รายการ'
+
+bar.innerHTML=tabs.map((x,i)=>`<button class="${tab===i?'on':''}" onclick="tab=${i};render()">${x}</button>`).join('')
+grid.innerHTML=order.map(({i,status})=>{const [name,k,time,top,bottom]=data[i],a=status===1?top:null,b=a?bottom:null;return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||tab===4&&fav.includes(data[i][6]??i)||tab===5&&status===0)?`<article><div><b><span>${live?'':i===8?'🇺🇸':['','🇻🇳','🇱🇦','🇹🇭'][k]}</span>${name}</b><button aria-label="รายการโปรด ${name}" aria-pressed="${fav.includes(data[i][6]??i)}" onclick="star(${i})" class="${fav.includes(data[i][6]??i)?'gold':''}">${fav.includes(data[i][6]??i)?'★':'☆'}</button></div><p class="${['wait','drawn','later','closed','pending','pending'][status]}">● ${k===7&&a?'ผลล่าสุด':['รอผล','ออกผลแล้ว','ยังไม่ถึงเวลา','งดออก','รอตรวจสอบ','รอยืนยันปฏิทิน'][status]}</p>${a&&(k===1||k===2||k===7)?'<div class="full6">'+(k===7?'รางวัลที่ 1':'ผลรางวัลเต็ม')+' <strong>'+(data[i][8]||'—')+'</strong></div>':''}<summary><div><small>3 ตัวบน</small><em>${a||'–––'}</em></div><div><small>2 ตัวล่าง</small><em>${b||'––'}</em></div></summary><div><small>${k===7?'งวด '+(data[i][9]?pretty(Date.parse(data[i][9])):'—'):'เวลา '+time+' น.'}</small><a href="?history=${data[i][6]??i}">สถิติย้อนหลัง 10 งวด →</a></div></article>`:''}).join('')||'<p>ไม่พบรายการ ลองเปลี่ยนหมวดหรือคำค้น</p>'}
+function update(){
+const key=new URLSearchParams(location.search).get('history'),id=live?String(data.findIndex(r=>r[6]===key)):key
+if(id===null||!/^\d+$/.test(id)||!data[id])return render()
+home.hidden=true;stats.hidden=false
+const i=Number(id),[name,k,time,a,b]=data[i],[m,today]=clock(),done=state(data[i],m)===1
+document.title='สถิติย้อนหลัง '+name+' | บ้านนำโชค 6789'
+const hasFull=k===1||k===2||k===7;let latest='—';const rows=live?data[i][5].map(r=>{
+latest=r.top3+' - '+r.bottom2
+return `<tr><td>${pretty(Date.parse(r.date))}</td>${hasFull?'<td class="prize">'+(r.full||'—')+'</td>':''}<td>${r.top3}</td><td>${r.bottom2}</td></tr>`
+}):Array.from({length:10},(_,j)=>{
+const ago=9-j+(done?0:1),n=today/day-ago
+const upper=`${ago?String((i*421+n*173+128)%1000).padStart(3,'0'):a}`,lower=`${ago?String((i*31+n*47+19)%100).padStart(2,'0'):b}`;latest=upper+" - "+lower;return `<tr><td>${pretty(today-ago*day)}</td><td>${upper}</td><td>${lower}</td></tr>`
+})
+stats.innerHTML=`<a href="./">← กลับหน้าผลหวย</a><section><div><small>สถิติย้อนหลัง 10 งวด</small><h1>${name}</h1><b>งวดล่าสุด　${latest}</b></div></section><article><div><b>ผลย้อนหลัง</b><small>งวดล่าสุดอยู่ล่างสุด</small></div><table><thead><tr><th>วันที่</th>${hasFull?'<th>ผลเต็ม</th>':''}<th>3 ตัวบน</th><th>2 ตัวล่าง</th></tr></thead><tbody>${rows.join('')}</tbody></table></article>`
+}
+search.oninput=render
+function show(packet){
+const today=clock()[1],iso=t=>new Date(t).toISOString().slice(0,10)
+if(packet.date!==iso(today))throw Error()
+data=catalog.map(([name,k,time,id])=>{
+const target=iso(today-(['reg_rus','dowjones_ori','dowjones_vip'].includes(id)?day:0))
+const raw=k===7?packet.thai?.[id]:packet.rows[id]
+const hist=(raw||[]).filter(([d,a,b])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=target&&/^\d{3}$/.test(a)&&/^\d{2}$/.test(b)).map(([date,top3,bottom2,f])=>({date,top3,bottom2,full:typeof f==='string'&&/^\d+$/.test(f)&&f.endsWith(top3)&&(k===7?f.length===(id==='thai_government'?6:7):f.length>=4&&f.length<=6&&(id!=='lao_pattana'||f.length===6&&f.slice(2,4)===bottom2))?f:null})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-10)
+const last=hist.at(-1),r=k===7?last:last?.date===target?last:null
+return [name,k,time,r?.top3,r?.bottom2,hist,id,preview?0:!raw||hist.length!==raw.length?4:r?0:k===7?4:packet.closed.includes(id)?3:packet.unknown.includes(id)?5:0,r?.full,r?.date]
+})
+const o=packet.opening
+opening.textContent='ใบเปิดฮานอย  ·  '+(Array.isArray(o)&&o.length===3&&o.every(x=>/^\d{3}$/.test(x))?o.join('   /   '):'ยังไม่มีข้อมูล')
+badge.textContent=preview?'ตัวอย่าง • ไม่มีผลจริง':'ข้อมูล ณ '+new Date(packet.at).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok'})
+home.hidden=false;stats.hidden=true;update()
+}
+let refreshing=false;
+async function refresh(){
+if(preview)return show({date:new Date(clock()[1]).toISOString().slice(0,10),rows:{}})
+if(refreshing)return; refreshing=true;
+try{const res=await fetch('https://bn6789-results.potae-crazy.workers.dev/results',{signal:AbortSignal.timeout(14000),cache:'no-store'})
+if(!res.ok)throw Error()
+const packet=await res.json();if(!Number.isFinite(packet.at)||Math.abs(Date.now()-packet.at)>600000)throw Error();show(packet)}catch{if(!data.length){home.hidden=stats.hidden=true;}badge.textContent='เชื่อมต่อไม่ได้ • กำลังลองใหม่'+(data.length?' • แสดงข้อมูลเดิม':'')}finally{refreshing=false}
+}
+home.hidden=true;badge.textContent='กำลังโหลด'
+refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()})
+</script></html>
