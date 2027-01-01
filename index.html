@@ -34,8 +34,9 @@ section{margin:26px 0 30px;background:radial-gradient(circle at 83% 20%,#10886b,
 body{background:linear-gradient(180deg,#d5efe4,#f3f7f5 610px) no-repeat,#f3f7f5;color:#092f2a}nav{background:#022f2a;color:white;border-bottom:3px solid #f2bf48}header strong{color:#ffda70}header small{background:#125348;color:#e5fff3}section{border:1px solid #ddad3b}section h1{color:#ffda71}summary{gap:9px;background:none;padding:0}summary div,summary div+div{border:0;border-radius:12px;padding:10px 0;background:#ffedf4;color:#b10b4d}summary div+div{background:#e8f1ff;color:#114dc4}summary small{color:inherit;font-weight:bold}em{font-size:34px}article p{display:inline-block;border-radius:20px;padding:3px 10px;background:#def8e9;color:#006840}article p.wait{background:#fff0bf;color:#875000}article p.later,article p.pending{background:#edf1f6;color:#47556b}article p.closed{background:#ffe4df;color:#ad2314}article p:not(.drawn)+.full6+summary div,article p:not(.drawn)+summary div{background:#f1f5f4;color:#627570}.full6{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff1bc;color:#774300;border:1px solid #f4d16f;border-radius:11px;padding:5px 8px;margin-bottom:9px;font-size:14px}.full6 strong{font:bold 24px Arial;color:#804500;letter-spacing:2px}#stats td.prize{background:#fff1bc;color:#784600;font-size:16px}#stats td:nth-last-child(2){background:#ffedf4;color:#b10b4d}#stats td:last-child{background:#e8f1ff;color:#114dc4}#linePromo{background:#fff2ce;border-color:#eab94b}#linePromo b{color:#633b04}@media(max-width:540px){aside{gap:4px}aside button{flex:1 0 auto;padding:7px 5px;font-size:clamp(12px,3.5vw,15px);min-height:40px}}
 .result-divider{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:6px 0 0;font-size:18px;color:#a45300}.result-divider:before,.result-divider:after{content:"";background:currentColor;border-radius:5px}.result-divider:before{width:5px;height:21px}.result-divider:after{height:2px;flex:1;opacity:.32}.result-divider span{font-size:13px;background:white;border-radius:20px;padding:2px 10px}
 @media(max-width:540px){aside{flex-wrap:wrap}aside button{padding:6px 4px;font-size:13px}}
+.draw-line{display:flex;justify-content:space-between;align-items:center;align-self:start;gap:8px;text-decoration:none;color:#254f45;font-size:15px;padding:9px 4px;border-bottom:1px solid #cddfd8}.draw-line small{font-size:13px;white-space:nowrap}.draw-line:hover{color:#008763}.timing{display:flex;align-items:center;gap:10px;text-align:right}.timing small{max-width:none}.timing span{font-size:13px;color:#ffdd80}.result-divider{color:#007353}.result-divider:first-child:has(+article .wait),.result-divider:first-child:has(+article .later){color:#ae5800}@media(max-width:690px){.timing{display:block;line-height:1.35;max-width:47%}.timing small{display:block;padding:1px 3px;font-size:11px}.timing span{font-size:11px}}
 </style>
-<nav><header><b><strong>✤</strong> บ้านนำโชค <strong>6789</strong></b><small>กำลังโหลด</small></header></nav>
+<nav><header><b><strong>✤</strong> บ้านนำโชค <strong>6789</strong></b><div class="timing"><small>กำลังโหลด</small><span id="visitors" hidden></span></div></header></nav>
 <main id="home"><section><div><small id="date"></small><h1>ผลหวยประจำวัน</h1><b id="counts"></b></div>
 <svg viewBox="0 0 390 180" aria-hidden="true"><defs><radialGradient id="a" cx=".32" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".65" stop-color="#e8f8ef"/><stop offset="1" stop-color="#6fbbaa"/></radialGradient><radialGradient id="g" cx=".3" cy=".2" r=".8"><stop stop-color="#fff6bd"/><stop offset=".6" stop-color="#ffd466"/><stop offset="1" stop-color="#cd7b15"/></radialGradient></defs>
 <g fill="none" stroke="#afffde" opacity=".25"><ellipse cx="200" cy="110" rx="220" ry="60" transform="rotate(-18 200 110)"/><circle cx="210" cy="100" r="153"/></g>
@@ -73,23 +74,32 @@ return (live||delta<=0)&&row[3]?1:delta<=30?0:2
 function render(){
 const [m,today]=clock(),order=data.map((row,i)=>({i,status:state(row,m)})).sort((x,y)=>x.status-y.status)
 document.querySelector('#date').textContent=pretty(today)+' · เวลาไทย'
-const current=({i,status})=>{
- if(status!==0)return false
- const [h,min]=data[i][2].split(':').map(Number),delta=h*60+min-m
- return delta>=0&&delta<=30
-}
-document.querySelector('#counts').textContent='ออกแล้ว '+order.filter(x=>x.status===1).length+' รายการ'+(tab?'　ใกล้ออก '+order.filter(item=>current(item)&&((tab===4&&fav.includes(data[item.i][6]??item.i))||data[item.i][1]===tab||(tab===3&&data[item.i][1]===6))).length+' รายการ':'')
-
+document.querySelector('#counts').textContent='ออกแล้ว '+order.filter(x=>x.status===1).length+' รายการ'
 bar.innerHTML=tabs.map(([i,x])=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" onclick="tab=tab===${i}?0:${i};render()">${x}</button>`).join('')
-const card=({i,status})=>{const [name,k,time,top,bottom]=data[i],a=status===1?top:null,b=a?bottom:null;return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))?`<article><div><b><span>${live?'':i===8?'🇺🇸':['','🇻🇳','🇱🇦','🇹🇭'][k]}</span>${name}</b><button aria-label="รายการโปรด ${name}" aria-pressed="${fav.includes(data[i][6]??i)}" onclick="star(${i})" class="${fav.includes(data[i][6]??i)?'gold':''}">${fav.includes(data[i][6]??i)?'★':'☆'}</button></div><p class="${['wait','drawn','later','closed','pending','pending'][status]}">● ${k===7&&a?'ผลล่าสุด':['รอผล','ออกผลแล้ว','ยังไม่ถึงเวลา','งดออก','รอตรวจสอบ','รอยืนยันปฏิทิน'][status]}</p>${a&&(k===1||k===2||k===7)?'<div class="full6">'+(k===7?'รางวัลที่ 1':'ผลรางวัลเต็ม')+' <strong>'+(data[i][8]||'—')+'</strong></div>':''}<summary><div><small>3 ตัวบน</small><em>${a||'–––'}</em></div><div><small>2 ตัวล่าง</small><em>${b||'––'}</em></div></summary><div><small>${k===7?'งวด '+(data[i][9]?pretty(Date.parse(data[i][9])):'—'):'เวลา '+time+' น.'}</small><a href="?history=${data[i][6]??i}">สถิติย้อนหลัง 10 งวด →</a></div></article>`:''}
-const nowCards=[],otherCards=[]
-for(const item of order){
- if(!tab&&item.status!==1)continue
- const html=card(item)
- if(html)(current(item)?nowCards:otherCards).push(html)
+const card=({i,status})=>{const [name,k,time,top,bottom]=data[i],a=status===1?top:null,b=a?bottom:null;return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))?`<article><div><b><span>${live?'':i===8?'🇺🇸':['','🇻🇳','🇱🇦','🇹🇭'][k]}</span>${name}</b><button aria-label="รายการโปรด ${name}" aria-pressed="${fav.includes(data[i][6]??i)}" onclick="star(${i})" class="${fav.includes(data[i][6]??i)?'gold':''}">${fav.includes(data[i][6]??i)?'★':'☆'}</button></div><p class="${['wait','drawn','later','closed','pending','pending'][status]}">● ${k===7&&a?'ผลล่าสุด':['รอผล','ออกผลแล้ว','รอผล','งดออก','รอตรวจสอบ','รอยืนยันปฏิทิน'][status]}</p>${a&&(k===1||k===2||k===7)?'<div class="full6">'+(k===7?'รางวัลที่ 1':'ผลรางวัลเต็ม')+' <strong>'+(data[i][8]||'—')+'</strong></div>':''}<summary><div><small>3 ตัวบน</small><em>${a||'–––'}</em></div><div><small>2 ตัวล่าง</small><em>${b||'––'}</em></div></summary><div><small>${k===7?'งวด '+(data[i][9]?pretty(Date.parse(data[i][9])):'—'):'เวลา '+time+' น.'}</small><a href="?history=${data[i][6]??i}">สถิติย้อนหลัง 10 งวด →</a></div></article>`:''}
+const matches=({i})=>{
+ const [name,k]=data[i]
+ return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))
 }
-const heading=nowCards.length?'<h3 class="result-divider">กำลังจะออกใน 30 นาที<span>'+nowCards.length+'</span></h3>':''
-grid.innerHTML=heading+nowCards.join('')+otherCards.join('')||(!tab&&!search.value.trim()?'<p>ยังไม่มีผลประกาศ ดูรอบที่รอผลได้ในหมวดหวย</p>':'<p>ไม่พบรายการ ลองเปลี่ยนหมวดหรือคำค้น</p>')}
+const visible=order.filter(matches).sort((a,b)=>a.i-b.i)
+const shortRow=({i,status})=>{
+ const [name,k,time]=data[i],note=['','','','งดออก','รอตรวจสอบ','รอยืนยันปฏิทิน'][status]
+ return '<a class="draw-line" href="?history='+(data[i][6]??i)+'"><b>'+name+'</b><small>'+(note||(time?time+' น.':'—'))+'</small></a>'
+}
+const divider=(label,n)=>'<h3 class="result-divider">'+label+'<span>'+n+'</span></h3>'
+const empty='<p>ไม่พบรายการ ลองเปลี่ยนหมวดหรือคำค้น</p>'
+if(!tab){
+ grid.innerHTML=visible.map(x=>x.status===1?card(x):shortRow(x)).join('')||empty
+ return
+}
+const waiting=visible.filter(x=>x.status===0||x.status===2)
+const next=waiting.slice(0,3)
+const done=visible.filter(x=>x.status===1)
+const extra=visible.filter(x=>x.status>=3)
+grid.innerHTML=((next.length?divider('รอผล',next.length)+next.map(card).join(''):'')+
+ (done.length?divider('ผลออกแล้ว',done.length)+done.map(card).join(''):'')+
+ extra.map(shortRow).join(''))||empty
+}
 function update(){
 const key=new URLSearchParams(location.search).get('history'),id=live?String(data.findIndex(r=>r[6]===key)):key
 if(id===null||!/^\d+$/.test(id)||!data[id])return render()
@@ -130,5 +140,22 @@ if(!res.ok)throw Error()
 const packet=await res.json();if(!Number.isFinite(packet.at)||Math.abs(Date.now()-packet.at)>600000)throw Error();show(packet)}catch{if(!data.length){home.hidden=stats.hidden=true;}badge.textContent='เชื่อมต่อไม่ได้ • กำลังลองใหม่'+(data.length?' • แสดงข้อมูลเดิม':'')}finally{refreshing=false}
 }
 home.hidden=true;badge.textContent='กำลังโหลด'
+async function refreshVisitors(){
+ if(document.hidden||location.pathname.endsWith('/RESULTS/')&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))return
+ const el=document.querySelector('#visitors')
+ const dayKey=new Date(Date.now()+25200000).toISOString().slice(0,10)
+ try{
+ const key='bn-visit-day'
+ let v=JSON.parse(localStorage.getItem(key)||'null')
+ if(v?.day!==dayKey){v={day:dayKey,id:crypto.randomUUID()};localStorage.setItem(key,JSON.stringify(v))}
+ const res=await fetch('https://bn6789-results.potae-crazy.workers.dev/visits',{method:'POST',body:v.id,cache:'no-store',signal:AbortSignal.timeout(8000)})
+ if(!res.ok)throw Error()
+ const out=await res.json()
+ if(out.day!==dayKey||!Number.isSafeInteger(out.count)||out.count<1)throw Error()
+ el.textContent='ผู้ชมวันนี้ '+out.count.toLocaleString('th-TH')
+ el.hidden=false
+ }catch{el.hidden=true}
+}
+refreshVisitors();setInterval(refreshVisitors,300000)
 refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()})
 </script></html>
