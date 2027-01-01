@@ -29,7 +29,7 @@ section{margin:26px 0 30px;background:radial-gradient(circle at 83% 20%,#10886b,
 body{background:linear-gradient(180deg,#d5efe4,#f3f7f5 610px) no-repeat,#f3f7f5;color:#092f2a}nav{background:#022f2a;color:white;border-bottom:3px solid #f2bf48}header strong{color:#ffda70}header small{background:#125348;color:#e5fff3}section{border:1px solid #ddad3b}section h1{color:#ffda71}summary{gap:9px;background:none;padding:0}summary div,summary div+div{border:0;border-radius:12px;padding:10px 0;background:#ffedf4;color:#b10b4d}summary div+div{background:#e8f1ff;color:#114dc4}summary small{color:inherit;font-weight:bold}em{font-size:34px}article p{display:inline-block;border-radius:20px;padding:3px 10px;background:#def8e9;color:#006840}article p.wait{background:#fff0bf;color:#875000}article p.later,article p.pending{background:#edf1f6;color:#47556b}article p.closed{background:#ffe4df;color:#ad2314}article p:not(.drawn)+.full6+summary div,article p:not(.drawn)+summary div{background:#f1f5f4;color:#627570}.full6{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff1bc;color:#774300;border:1px solid #f4d16f;border-radius:11px;padding:5px 8px;margin-bottom:9px;font-size:14px}.full6 strong{font:bold 24px Arial;color:#804500;letter-spacing:2px}#stats td.prize{background:#fff1bc;color:#784600;font-size:16px}#stats td:nth-last-child(2){background:#ffedf4;color:#b10b4d}#stats td:last-child{background:#e8f1ff;color:#114dc4}#linePromo{background:#fff2ce;border-color:#eab94b}#linePromo b{color:#633b04}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom));background:#eaf3ef}main,header{width:min(480px,94%)}nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top)}header{height:62px;font-size:17px}header small{font-size:11px;max-width:46%}#grid{grid-template-columns:1fr;gap:12px}section{padding:18px 16px;margin:14px 0}section h1{font-size:25px}section svg{width:35%}#counts{font-size:12px}article{padding:15px}article b{font-size:18px}em{font-size:34px}#stats{max-width:480px}#stats table{table-layout:fixed}#stats td,#stats th{font-size:13px;padding:10px 1px}#stats td:first-child{font-size:11px;width:32%}aside{position:sticky;top:calc(62px + env(safe-area-inset-top));z-index:5;background:#eaf3ef;padding:10px 0}aside button{min-height:40px}#installbar{width:min(480px,94%);margin:10px auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}#installbar button{background:#086952;color:white;padding:10px 13px;border-radius:10px}#installbar a{color:#086952}#installbar[hidden]{display:none}#connection{width:min(480px,94%);margin:8px auto;color:#805300;font-size:13px}#connection:empty{display:none}#community{display:grid;grid-template-columns:1fr;gap:8px}input{font-size:16px} 
 @media(max-width:540px){aside{gap:4px}aside button{flex:1 0 auto;padding:7px 5px;font-size:clamp(12px,3.5vw,15px);min-height:40px}}
-.result-divider{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:6px 0 0;font-size:18px;color:#a45300}.result-divider.d1{color:#007353}.result-divider:before,.result-divider:after{content:"";background:currentColor;border-radius:5px}.result-divider:before{width:5px;height:21px}.result-divider:after{height:2px;flex:1;opacity:.32}.result-divider span{font-size:13px;background:white;border-radius:20px;padding:2px 10px}.off-days{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:inherit;border-top:1px solid #b9cdc7;padding-top:14px}
+.result-divider{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:6px 0 0;font-size:18px;color:#a45300}.result-divider:before,.result-divider:after{content:"";background:currentColor;border-radius:5px}.result-divider:before{width:5px;height:21px}.result-divider:after{height:2px;flex:1;opacity:.32}.result-divider span{font-size:13px;background:white;border-radius:20px;padding:2px 10px}
 @media(max-width:540px){aside{flex-wrap:wrap}aside button{padding:6px 4px;font-size:13px}}
 </style>
 <nav><header><b><strong>✤</strong> บ้านนำโชค <strong>6789</strong></b><small>กำลังโหลด</small></header></nav><div id="installbar"><button id="installApp">ติดตั้งบนหน้าจอ</button><a href="../">เวอร์ชันคอมพิวเตอร์</a></div><div id="connection" role="status"></div>
@@ -70,17 +70,23 @@ return (live||delta<=0)&&row[3]?1:delta<=30?0:2
 function render(){
 const [m,today]=clock(),order=data.map((row,i)=>({i,status:state(row,m)})).sort((x,y)=>x.status-y.status)
 document.querySelector('#date').textContent=pretty(today)+' · เวลาไทย'
-document.querySelector('#counts').textContent='ออกแล้ว '+order.filter(x=>x.status===1).length+' รายการ　รอผล '+order.filter(x=>x.status!==1&&x.status!==3).length+' รายการ'
+const current=({i,status})=>{
+ if(status!==0)return false
+ const [h,min]=data[i][2].split(':').map(Number),delta=h*60+min-m
+ return delta>=0&&delta<=30
+}
+document.querySelector('#counts').textContent='ออกแล้ว '+order.filter(x=>x.status===1).length+' รายการ'+(tab?'　ใกล้ออก '+order.filter(item=>current(item)&&((tab===4&&fav.includes(data[item.i][6]??item.i))||data[item.i][1]===tab||(tab===3&&data[item.i][1]===6))).length+' รายการ':'')
 
 bar.innerHTML=tabs.map(([i,x])=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" onclick="tab=tab===${i}?0:${i};render()">${x}</button>`).join('')
 const card=({i,status})=>{const [name,k,time,top,bottom]=data[i],a=status===1?top:null,b=a?bottom:null;return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))?`<article><div><b><span>${live?'':i===8?'🇺🇸':['','🇻🇳','🇱🇦','🇹🇭'][k]}</span>${name}</b><button aria-label="รายการโปรด ${name}" aria-pressed="${fav.includes(data[i][6]??i)}" onclick="star(${i})" class="${fav.includes(data[i][6]??i)?'gold':''}">${fav.includes(data[i][6]??i)?'★':'☆'}</button></div><p class="${['wait','drawn','later','closed','pending','pending'][status]}">● ${k===7&&a?'ผลล่าสุด':['รอผล','ออกผลแล้ว','ยังไม่ถึงเวลา','งดออก','รอตรวจสอบ','รอยืนยันปฏิทิน'][status]}</p>${a&&(k===1||k===2||k===7)?'<div class="full6">'+(k===7?'รางวัลที่ 1':'ผลรางวัลเต็ม')+' <strong>'+(data[i][8]||'—')+'</strong></div>':''}<summary><div><small>3 ตัวบน</small><em>${a||'–––'}</em></div><div><small>2 ตัวล่าง</small><em>${b||'––'}</em></div></summary><div><small>${k===7?'งวด '+(data[i][9]?pretty(Date.parse(data[i][9])):'—'):'เวลา '+time+' น.'}</small><a href="?history=${data[i][6]??i}">สถิติย้อนหลัง 10 งวด →</a></div></article>`:''}
-const groups=[[],[],[]]
+const nowCards=[],otherCards=[]
 for(const item of order){
+ if(!tab&&item.status!==1)continue
  const html=card(item)
- if(html)groups[item.status===3?2:item.status===1?1:0].push(html)
+ if(html)(current(item)?nowCards:otherCards).push(html)
 }
-const section=(n,label)=>groups[n].length?'<h3 class="result-divider d'+n+'">'+label+'<span>'+groups[n].length+'</span></h3>'+groups[n].join(''):''
-grid.innerHTML=section(0,'รอผล')+section(1,'ผลออกแล้ว')+(groups[2].length?'<div class="off-days">'+groups[2].join('')+'</div>':'')||'<p>ไม่พบรายการ ลองเปลี่ยนหมวดหรือคำค้น</p>'}
+const heading=nowCards.length?'<h3 class="result-divider">กำลังจะออกใน 30 นาที<span>'+nowCards.length+'</span></h3>':''
+grid.innerHTML=heading+nowCards.join('')+otherCards.join('')||(!tab&&!search.value.trim()?'<p>ยังไม่มีผลประกาศ ดูรอบที่รอผลได้ในหมวดหวย</p>':'<p>ไม่พบรายการ ลองเปลี่ยนหมวดหรือคำค้น</p>')}
 function update(){
 const key=new URLSearchParams(location.search).get('history'),id=live?String(data.findIndex(r=>r[6]===key)):key
 if(id===null||!/^\d+$/.test(id)||!data[id])return render()
