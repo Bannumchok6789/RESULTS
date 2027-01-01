@@ -78,7 +78,9 @@ const matches=({i})=>{
  const [name,k]=data[i]
  return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))
 }
-const visible=order.filter(matches).sort((a,b)=>a.i-b.i)
+const pinned=['thai_government','gsb','baac']
+const rank=({i})=>{const pos=pinned.indexOf(data[i][6]);return pos<0?i+3:pos}
+const visible=order.filter(matches).sort((a,b)=>!tab||tab===7?rank(a)-rank(b):a.i-b.i)
 const divider=(label,n)=>'<h3 class="result-divider">'+label+'<span>'+n+'</span></h3>'
 const empty='<p>ไม่พบรายการ ลองเปลี่ยนหมวดหรือคำค้น</p>'
 if(!tab){
