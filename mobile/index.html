@@ -73,7 +73,7 @@ const [m,today]=clock(),order=data.map((row,i)=>({i,status:state(row,m)})).sort(
 document.querySelector('#date').textContent=pretty(today)+' · เวลาไทย'
 document.querySelector('#counts').textContent='ออกแล้ว '+order.filter(x=>x.status===1).length+' รายการ'
 bar.innerHTML=tabs.map(([i,x])=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" onclick="tab=tab===${i}?0:${i};render()">${x}</button>`).join('')
-const card=({i,status})=>{const [name,k,time,top,bottom]=data[i],previous=tab&&(status===2||status===6||status===3)?data[i][5]?.at(-1):null,a=status===1?top:previous?.top3,b=status===1?bottom:previous?.bottom2;return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))?`<article><div><b><span>${live?'':i===8?'🇺🇸':['','🇻🇳','🇱🇦','🇹🇭'][k]}</span>${name}</b><button aria-label="รายการโปรด ${name}" aria-pressed="${fav.includes(data[i][6]??i)}" onclick="star(${i})" class="${fav.includes(data[i][6]??i)?'gold':''}">${fav.includes(data[i][6]??i)?'★':'☆'}</button></div>${previous?'<p class="drawn previous">'+(status===3?'งดออกผล · ':'')+'งวด '+pretty(Date.parse(previous.date))+'</p>':`<p class="${['wait','drawn','later','closed','pending','pending','later'][status]}">● ${status===1&&tab&&data[i][9]?'งวด '+pretty(Date.parse(data[i][9])):['กำลังรอผล','ออกผลแล้ว','ยังไม่ถึงเวลา','งดออกผล','รอตรวจสอบ','รอยืนยันปฏิทิน','ยังไม่มีผลวันนี้'][status]}</p>`}${a&&(k===1||k===2||k===7)?'<div class="full6">'+(k===7?'รางวัลที่ 1':'ผลรางวัลเต็ม')+' <strong>'+((previous?previous.full:data[i][8])||'—')+'</strong></div>':''}<summary><div><small>3 ตัวบน</small><em>${a||'–––'}</em></div><div><small>2 ตัวล่าง</small><em>${b||'––'}</em></div></summary><div><small>${k===7?(previous?'ผลล่าสุด':data[i][9]?'งวด '+pretty(Date.parse(data[i][9])):'—'):'เวลา '+time+' น.'}</small><a href="?history=${data[i][6]??i}">สถิติย้อนหลัง 10 งวด →</a></div></article>`:''}
+const card=({i,status})=>{const [name,k,time,top,bottom]=data[i],previous=tab&&!data[i][10]&&(status===2||status===6||status===3)?data[i][5]?.at(-1):null,a=status===1?top:previous?.top3,b=status===1?bottom:previous?.bottom2;return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))?`<article><div><b><span>${live?'':i===8?'🇺🇸':['','🇻🇳','🇱🇦','🇹🇭'][k]}</span>${name}</b><button aria-label="รายการโปรด ${name}" aria-pressed="${fav.includes(data[i][6]??i)}" onclick="star(${i})" class="${fav.includes(data[i][6]??i)?'gold':''}">${fav.includes(data[i][6]??i)?'★':'☆'}</button></div>${previous?'<p class="drawn previous">'+(status===3?'งดออกผล · ':'')+'งวด '+pretty(Date.parse(previous.date))+'</p>':`<p class="${['wait','drawn','later','closed','pending','pending','later'][status]}">● ${status===1&&tab&&data[i][9]?'งวด '+pretty(Date.parse(data[i][9])):['กำลังรอผล','ออกผลแล้ว','ยังไม่ถึงเวลา','งดออกผล','รอตรวจสอบ','รอยืนยันปฏิทิน','ยังไม่มีผลวันนี้'][status]}</p>`}${a&&(k===1||k===2||k===7)?'<div class="full6">'+(k===7?'รางวัลที่ 1':'ผลรางวัลเต็ม')+' <strong>'+((previous?previous.full:data[i][8])||'—')+'</strong></div>':''}<summary><div><small>3 ตัวบน</small><em>${a||'–––'}</em></div><div><small>2 ตัวล่าง</small><em>${b||'––'}</em></div></summary><div><small>${data[i][10]|| (k===7?(previous?'ผลล่าสุด':data[i][9]?'งวด '+pretty(Date.parse(data[i][9])):'—'):'เวลา '+time+' น.')}</small><a href="?history=${data[i][6]??i}">สถิติย้อนหลัง 10 งวด →</a></div></article>`:''}
 const matches=({i})=>{
  const [name,k]=data[i]
  return name.toLowerCase().includes(search.value.trim().toLowerCase())&&(!tab||tab===k||(tab===3&&k===6)||tab===4&&fav.includes(data[i][6]??i))
@@ -111,15 +111,22 @@ const upper=`${ago?String((i*421+n*173+128)%1000).padStart(3,'0'):a}`,lower=`${a
 stats.innerHTML=`<a href="./">← กลับหน้าผลหวย</a><section><div><small>สถิติย้อนหลัง 10 งวด</small><h1>${name}</h1><b>งวดล่าสุด　${latest}</b></div></section><article><div><b>ผลย้อนหลัง</b><small>งวดล่าสุดอยู่ล่างสุด</small></div><table><thead><tr><th>วันที่</th>${hasFull?'<th>ผลเต็ม</th>':''}<th>3 ตัวบน</th><th>2 ตัวล่าง</th></tr></thead><tbody>${rows.join('')}</tbody></table></article>`
 }
 search.oninput=render
+// Bangkok draw dates. The New Year cancellation applies only to this draw.
+function laoPattanaBreak(id,target){
+ if(id!=='lao_pattana')return ''
+ if(target>='2027-01-01'&&target<='2027-01-03')return 'งวดถัดไป 4 ม.ค. 2570'
+ return [0,6].includes(new Date(target+'T00:00:00Z').getUTCDay())?'วันเสาร์–อาทิตย์':''
+}
 function show(packet){
 const today=clock()[1],iso=t=>new Date(t).toISOString().slice(0,10)
 if(packet.date!==iso(today))throw Error()
 data=catalog.map(([name,k,time,id])=>{
 const target=iso(today-(['reg_rus','dowjones_ori','dowjones_vip'].includes(id)?day:0))
+const breakNote=laoPattanaBreak(id,target)
 const raw=k===7?packet.thai?.[id]:packet.rows[id]
 const hist=(raw||[]).filter(([d,a,b])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=target&&/^\d{3}$/.test(a)&&/^\d{2}$/.test(b)).map(([date,top3,bottom2,f])=>({date,top3,bottom2,full:typeof f==='string'&&/^\d+$/.test(f)&&f.endsWith(top3)&&(k===7?f.length===(id==='thai_government'?6:7):f.length>=4&&f.length<=6&&(id!=='lao_pattana'||f.length===6&&f.slice(2,4)===bottom2))?f:null})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-10)
 const last=hist.at(-1),r=last?.date===target?last:null
-return [name,k,time,r?.top3,r?.bottom2,hist,id,preview?0:packet.closed.includes(id)?3:!raw||hist.length!==raw.length?4:r?0:packet.unknown.includes(id)?5:k===7?6:0,r?.full,r?.date]
+return [name,k,time,r?.top3,r?.bottom2,hist,id,breakNote?3:preview?0:packet.closed.includes(id)?3:!raw||hist.length!==raw.length?4:r?0:packet.unknown.includes(id)?5:k===7?6:0,r?.full,r?.date,breakNote]
 })
 const o=packet.opening
 opening.textContent='ใบเปิดฮานอย  ·  '+(Array.isArray(o)&&o.length===3&&o.every(x=>/^\d{3}$/.test(x))?o.join('   /   '):'ยังไม่มีข้อมูล')
